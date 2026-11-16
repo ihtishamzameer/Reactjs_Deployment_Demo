@@ -1,9 +1,10 @@
 // src/pages/ResumePage.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { personalInfo, aboutText, experience, skills, education, certifications } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -170,13 +171,11 @@ const SkillItemName = styled.div`
 `;
 
 export default function ResumePage() {
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
 
   useEffect(() => {
     document.title = 'Interactive Resume / CV | Ihtisham Zameer - .NET Full Stack Developer';
   }, []);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   return (
     <Container $theme={theme}>

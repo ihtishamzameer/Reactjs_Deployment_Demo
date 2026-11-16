@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import styled, { keyframes, createGlobalStyle, css } from 'styled-components'
 import PortfolioNav from '../Components/portfolio/PortfolioNav'
+import { useThemeMode } from '../styles/ThemeContext'
 import {
   personalInfo,
   aboutText,
@@ -1070,9 +1071,7 @@ function useTyped(words, speed = 90, pause = 1800) {
 
 // ─── Main Portfolio Component ─────────────────────────────────────────────────
 export default function Portfolio() {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('portfolio_theme') || 'dark'
-  })
+  const { theme, toggleTheme } = useThemeMode()
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -1082,14 +1081,6 @@ export default function Portfolio() {
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
-
-  const toggleTheme = () => {
-    setTheme(prev => {
-      const next = prev === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('portfolio_theme', next)
-      return next
-    })
-  }
 
   const name = personalInfo?.name ?? 'Ihtisham Zameer'
   const title = personalInfo?.title ?? '.NET Full Stack Developer'

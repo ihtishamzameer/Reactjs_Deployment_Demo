@@ -3,30 +3,42 @@ import React, { createContext, useContext, useMemo, useState, useEffect } from '
 import { ThemeProvider } from 'styled-components'
 import { lightTheme, darkTheme } from './theme'
 
-const ThemeModeContext = createContext({ mode: 'light', toggleTheme: () => {} })
+const THEME_STORAGE_KEY = 'themeMode'
+
+const ThemeModeContext = createContext({
+  mode: 'dark',
+  theme: 'dark',
+  toggleTheme: () => {},
+  setMode: () => {},
+})
 
 export const ThemeModeProvider = ({ children }) => {
-  const [mode, setMode] = useState('light')
+  const [mode, setMode] = useState(() => {
+    // 1. Check saved mode in localStorage (checking both 'themeMode' and legacy 'portfolio_theme')
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem('portfolio_theme')
+    if (saved === 'light' || saved === 'dark') {
+      return saved
+    }
+    // 2. Default to 'dark' for portfolio look & feel
+    return 'dark'
+  })
 
-  // Load saved mode from localStorage on mount
+  // Sync to localStorage and html attribute whenever mode changes
   useEffect(() => {
-    const saved = localStorage.getItem('themeMode')
-    if (saved === 'light' || saved === 'dark') setMode(saved)
-  }, [])
+    localStorage.setItem(THEME_STORAGE_KEY, mode)
+    localStorage.setItem('portfolio_theme', mode)
+    document.documentElement.setAttribute('data-theme', mode)
+  }, [mode])
 
   const toggleTheme = () => {
-    setMode(prev => {
-      const next = prev === 'light' ? 'dark' : 'light'
-      localStorage.setItem('themeMode', next)
-      return next
-    })
+    setMode(prev => (prev === 'light' ? 'dark' : 'light'))
   }
 
-  const theme = useMemo(() => (mode === 'light' ? lightTheme : darkTheme), [mode])
+  const styledTheme = useMemo(() => (mode === 'light' ? lightTheme : darkTheme), [mode])
 
   return (
-    <ThemeModeContext.Provider value={{ mode, toggleTheme }}>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
+    <ThemeModeContext.Provider value={{ mode, theme: mode, toggleTheme, setMode }}>
+      <ThemeProvider theme={styledTheme}>{children}</ThemeProvider>
     </ThemeModeContext.Provider>
   )
 }
@@ -38,3 +50,4 @@ export const useThemeMode = () => useContext(ThemeModeContext)
 export const AppThemeProvider = ({ children }) => {
   return <ThemeModeProvider>{children}</ThemeModeProvider>
 }
+

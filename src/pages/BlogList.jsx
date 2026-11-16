@@ -6,6 +6,7 @@ import { blogPosts } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
 import ShareButtons from '../Components/common/ShareButtons';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -160,14 +161,12 @@ const ReadMore = styled(Link)`
 `;
 
 export default function BlogList() {
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     document.title = 'Technical Articles & Insights | Ihtisham Zameer';
   }, []);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   const filteredPosts = blogPosts.filter(
     p =>

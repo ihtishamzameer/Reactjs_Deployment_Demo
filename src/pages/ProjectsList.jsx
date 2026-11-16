@@ -1,11 +1,12 @@
 // src/pages/ProjectsList.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { projects } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
 import ShareButtons from '../Components/common/ShareButtons';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -131,13 +132,11 @@ const BtnLink = styled(Link)`
 `;
 
 export default function ProjectsList() {
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
 
   useEffect(() => {
     document.title = 'Project Case Studies | Ihtisham Zameer - .NET Full Stack Developer';
   }, []);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   return (
     <Container $theme={theme}>

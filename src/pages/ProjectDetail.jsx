@@ -1,11 +1,12 @@
 // src/pages/ProjectDetail.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { projects } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
 import ShareButtons from '../Components/common/ShareButtons';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -165,7 +166,7 @@ const NotFoundWrap = styled.div`
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
 
   const project = projects.find(p => p.slug === slug);
 
@@ -174,8 +175,6 @@ export default function ProjectDetail() {
       document.title = `${project.title} — Case Study | Ihtisham Zameer`;
     }
   }, [project]);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   if (!project) {
     return (

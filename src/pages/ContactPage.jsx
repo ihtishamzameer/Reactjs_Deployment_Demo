@@ -5,6 +5,7 @@ import { personalInfo } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
 import ShareButtons from '../Components/common/ShareButtons';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -164,15 +165,13 @@ const SubmitBtn = styled.button`
 `;
 
 export default function ContactPage() {
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
 
   useEffect(() => {
     document.title = 'Contact Ihtisham Zameer | .NET Full Stack Developer';
   }, []);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   const handleSubmit = (e) => {
     e.preventDefault();

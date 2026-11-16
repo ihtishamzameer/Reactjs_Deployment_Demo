@@ -1,11 +1,12 @@
 // src/pages/BlogPost.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { blogPosts } from '../data/portfolioData';
 import PortfolioNav from '../Components/portfolio/PortfolioNav';
 import SiteFooter from '../Components/layout/SiteFooter';
 import ShareButtons from '../Components/common/ShareButtons';
+import { useThemeMode } from '../styles/ThemeContext';
 
 const Container = styled.div`
   min-height: 100vh;
@@ -149,7 +150,7 @@ const NotFoundWrap = styled.div`
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const [theme, setTheme] = useState('dark');
+  const { theme, toggleTheme } = useThemeMode();
 
   const post = blogPosts.find(p => p.slug === slug);
 
@@ -158,8 +159,6 @@ export default function BlogPost() {
       document.title = `${post.title} | Ihtisham Zameer Blog`;
     }
   }, [post]);
-
-  const toggleTheme = () => setTheme(t => (t === 'dark' ? 'light' : 'dark'));
 
   if (!post) {
     return (
